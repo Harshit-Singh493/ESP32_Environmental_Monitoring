@@ -6,7 +6,7 @@ import {
   Thermometer, Droplets, Gauge, Sun, CloudRain, Wind, Activity, RefreshCw, Cpu 
 } from 'lucide-react';
 
-const API_BASE_URL = "http://localhost:8000";
+const API_BASE_URL = import.meta.env.DEV ? "http://localhost:8000" : "";
 
 export default function WeatherDashboard() {
   const [latest, setLatest] = useState(null);
