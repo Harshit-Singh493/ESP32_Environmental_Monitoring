@@ -20,6 +20,7 @@ from sqlalchemy import (
     create_engine,
     select,
     text,
+    BigInteger
 )
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import (
@@ -92,7 +93,7 @@ class SensorReadingDB(Base):
     received_at_utc: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, index=True
     )
-    uptime_ms: Mapped[int] = mapped_column(Integer, nullable=False)
+    uptime_ms: Mapped[int] = mapped_column(BigInteger, nullable=False)
 
     temperature_c: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
     humidity_pct: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
